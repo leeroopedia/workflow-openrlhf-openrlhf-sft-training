@@ -1,0 +1,58 @@
+# Default configuration for SFT Training
+# Override any parameter via CLI: python scripts/train.py --learning_rate 2e-6
+
+# Model
+pretrain: "meta-llama/Meta-Llama-3-8B"
+param_dtype: "bf16"
+attn_implementation: "flash_attention_2"
+use_liger_kernel: false
+
+# LoRA (set lora_rank > 0 to enable)
+lora_rank: 0
+lora_alpha: 16
+lora_dropout: 0.0
+target_modules: "all-linear"
+load_in_4bit: false
+
+# Dataset
+dataset: "Open-Orca/OpenOrca"
+input_key: "question"
+output_key: "response"
+input_template: "User: {}\nAssistant: "
+max_len: 2048
+max_samples: 500000
+dataset_split: "train"
+apply_chat_template: false
+multiturn: false
+packing_samples: true
+
+# Training
+max_epochs: 1
+learning_rate: 5.0e-6
+lr_scheduler: "cosine_with_min_lr"
+lr_warmup_ratio: 0.03
+adam_betas: [0.9, 0.95]
+weight_decay: 0.0
+max_norm: 1.0
+gradient_checkpointing: true
+
+# DeepSpeed
+zero_stage: 2
+micro_train_batch_size: 2
+train_batch_size: 256
+adam_offload: false
+
+# Checkpointing
+save_path: "./checkpoint/sft-model"
+save_steps: -1
+logging_steps: 1
+eval_steps: -1
+load_checkpoint: false
+
+# Logging
+use_wandb: null
+wandb_project: "openrlhf_train_sft"
+use_tensorboard: null
+
+# Misc
+seed: 42

@@ -1,0 +1,37 @@
+# LoRA fine-tuning configuration for Llama 3 8B
+# Usage: python scripts/train.py --config config/experiments/llama3_8b_lora.yaml
+
+pretrain: "meta-llama/Meta-Llama-3-8B"
+param_dtype: "bf16"
+attn_implementation: "flash_attention_2"
+
+# LoRA configuration
+lora_rank: 64
+lora_alpha: 64
+lora_dropout: 0.0
+target_modules: "all-linear"
+load_in_4bit: false
+
+# Dataset
+dataset: "Open-Orca/OpenOrca"
+input_key: "question"
+output_key: "response"
+max_len: 2048
+max_samples: 500000
+packing_samples: true
+
+# Training
+max_epochs: 1
+learning_rate: 5.0e-6
+lr_scheduler: "cosine_with_min_lr"
+lr_warmup_ratio: 0.03
+max_norm: 1.0
+gradient_checkpointing: true
+
+# DeepSpeed
+zero_stage: 2
+micro_train_batch_size: 4
+train_batch_size: 128
+
+# Checkpointing
+save_path: "./checkpoint/llama3-8b-sft-lora"
